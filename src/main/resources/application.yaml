@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: tickets
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update        # tạo/ update bảng tự động
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+#        use_sql_comments: true
+    show-sql: true            # hiển thị SQL trên console
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/event-ticket-platform
+
+jwt:
+  secret: "your-256-bit-secret-here-make-it-at-least-32-bytes-long"
