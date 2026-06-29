@@ -30,6 +30,7 @@ public class TicketController {
     private final TicketMapper ticketMapper;
     private final QrCodeService qrCodeService;
 
+    //lấy ds vé người dùng đang đang nhập có + phân trang
     @GetMapping
     public Page<ListTicketResponseDto> listTickets(
             @AuthenticationPrincipal Jwt jwt,
@@ -40,7 +41,7 @@ public class TicketController {
                 pageable
         ).map(ticketMapper::toListTicketResponseDto);
     }
-
+    //thông tin chi tiết 1 vé theo ticketId
     @GetMapping(path = "/{ticketId}")
     public ResponseEntity<GetTicketResponseDto> getTicket(
             @AuthenticationPrincipal Jwt jwt,
@@ -52,7 +53,7 @@ public class TicketController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
-
+    //lấy ảnh qrcode của 1 vé
     @GetMapping(path = "/{ticketId}/qr-codes")
     public ResponseEntity<byte[]> getTicketQrCode(
             @AuthenticationPrincipal Jwt jwt,

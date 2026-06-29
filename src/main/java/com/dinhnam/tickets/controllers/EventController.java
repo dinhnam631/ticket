@@ -22,12 +22,13 @@ import static com.dinhnam.tickets.util.JwtUtil.parseUserId;
 
 @RestController
 @RequestMapping(path =  "/api/v1/events")
+//tạo contructor các trường final
 @RequiredArgsConstructor
 public class EventController {
 
     private final EventMapper eventMapper;
     private final EventService eventService;
-
+    //tạo evet mới
     @PostMapping
     public ResponseEntity<CreateEventResponseDto> createEvent(
             @AuthenticationPrincipal Jwt jwt,
@@ -39,6 +40,7 @@ public class EventController {
         CreateEventResponseDto createEventResponseDto = eventMapper.toDto(createdEvent);
         return new ResponseEntity<>(createEventResponseDto, HttpStatus.CREATED);
     }
+    //update event
     @PutMapping(path = "/{eventId}")
     public ResponseEntity<UpdateEventResponseDto> updateEvent(
             @AuthenticationPrincipal Jwt jwt,
@@ -53,7 +55,7 @@ public class EventController {
 
         return  ResponseEntity.ok(updateEventResponseDto);
     }
-
+    //lấy ds event
     @GetMapping
     public  ResponseEntity<Page<ListEventResponseDto>> listEvents(
             @AuthenticationPrincipal Jwt jwt , Pageable pageable
@@ -62,7 +64,7 @@ public class EventController {
         Page<Event> events = eventService.listEventsForOrganizer(userId, pageable);
         return  ResponseEntity.ok(events.map(eventMapper::toListEventResponseDto));
     }
-
+    //lấy event tìm thấy hoặc không
     @GetMapping(path = "/{eventId}")
     public ResponseEntity<GetEventDetailsResponseDto> getEvent(
             @AuthenticationPrincipal Jwt jwt,
@@ -74,7 +76,7 @@ public class EventController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
-
+    //xóa event
     @DeleteMapping(path = "/{eventId}")
     public ResponseEntity<Void> deleteEvent(
             @AuthenticationPrincipal Jwt jwt,

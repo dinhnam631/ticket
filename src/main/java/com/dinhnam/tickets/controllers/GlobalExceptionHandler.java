@@ -17,7 +17,7 @@ import java.util.List;
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
-
+        //xử lí lỗi xảy ra ngoại lệ ticket not found
     @ExceptionHandler(TicketNotFoundException.class)
     public ResponseEntity<ErrorDto> handleTicketNotFoundException(
             TicketNotFoundException ex
@@ -27,6 +27,7 @@ public class GlobalExceptionHandler {
          errorDto.setError("Ticket not found");
          return  new ResponseEntity<>(errorDto,HttpStatus.BAD_REQUEST);
     }
+    //khi tickets soldout
     @ExceptionHandler(TicketsSoldOutException.class)
     public ResponseEntity<ErrorDto> handleTicketsSoldOutException(
             TicketsSoldOutException ex
@@ -36,6 +37,7 @@ public class GlobalExceptionHandler {
          errorDto.setError("Tickets are sold out for this ticket type");
          return  new ResponseEntity<>(errorDto,HttpStatus.BAD_REQUEST);
     }
+    //khi qr code not found
     @ExceptionHandler(QrCodeNotFoundException.class)
     public ResponseEntity<ErrorDto> handleQrCodeNotFoundException(
             QrCodeNotFoundException ex
@@ -45,8 +47,8 @@ public class GlobalExceptionHandler {
          errorDto.setError("QR Code not found");
          return  new ResponseEntity<>(errorDto,HttpStatus.INTERNAL_SERVER_ERROR);
     }
-
- @ExceptionHandler(QrCodeGenerationException.class)
+    //khi qr code generation 
+    @ExceptionHandler(QrCodeGenerationException.class)
     public ResponseEntity<ErrorDto> handleQrCodeGenerationException(
             QrCodeGenerationException ex
     ){
@@ -55,8 +57,8 @@ public class GlobalExceptionHandler {
          errorDto.setError("Unable to generate QR Code");
          return  new ResponseEntity<>(errorDto,HttpStatus.INTERNAL_SERVER_ERROR);
     }
-
-@ExceptionHandler(EventUpdateException.class)
+    //khi event update
+    @ExceptionHandler(EventUpdateException.class)
     public ResponseEntity<ErrorDto> handleEventUpdateException(
             EventUpdateException ex
     ){
@@ -65,7 +67,7 @@ public class GlobalExceptionHandler {
          errorDto.setError("Unable to update event");
          return  new ResponseEntity<>(errorDto,HttpStatus.BAD_REQUEST);
     }
-
+    khi ticket type not found
     @ExceptionHandler(TicketTypeNotFoundException.class)
     public ResponseEntity<ErrorDto> handleTicketTypeNotFoundException(
             TicketTypeNotFoundException ex
@@ -75,7 +77,7 @@ public class GlobalExceptionHandler {
          errorDto.setError("Ticket type not found");
          return  new ResponseEntity<>(errorDto,HttpStatus.BAD_REQUEST);
     }
-
+    //khi event not found
     @ExceptionHandler(EventNotFoundException.class)
     public ResponseEntity<ErrorDto> handleEventNotFoundException(
             EventNotFoundException ex
@@ -85,7 +87,7 @@ public class GlobalExceptionHandler {
          errorDto.setError("Event not found");
          return  new ResponseEntity<>(errorDto,HttpStatus.BAD_REQUEST);
     }
-
+    //khi user not found
     @ExceptionHandler(UserNotFoundException.class)
     public ResponseEntity<ErrorDto> handleUserNotFoundException(
             UserNotFoundException ex
@@ -96,7 +98,7 @@ public class GlobalExceptionHandler {
          return  new ResponseEntity<>(errorDto,HttpStatus.BAD_REQUEST);
     }
 
-
+    //lỗi dữ liệu đầu vào
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorDto> handleMethodArgumentNotValidException (
             MethodArgumentNotValidException ex
@@ -114,7 +116,7 @@ public class GlobalExceptionHandler {
         errorDto.setError(errorMessage);
         return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
     }
-
+    //lỗi vi phạm ràng buộc
     @ExceptionHandler(ConstraintViolationException.class)
     public  ResponseEntity<ErrorDto> handlerConstraintViolationException(
             ConstraintViolationException ex
@@ -131,7 +133,7 @@ public class GlobalExceptionHandler {
     errorDto.setError(errorMessage);
     return new ResponseEntity<>(errorDto, HttpStatus.BAD_REQUEST);
     }
-
+    //ngoại lệ khác chưa được @exceptionhandler khác xử lí
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDto>  handlerException(Exception ex){
         log.error("Caught exception", ex);

@@ -20,7 +20,7 @@ public class PublishedEventController {
 
     private final EventService eventService;
     private final EventMapper eventMapper;
-
+    //lấy ds event theo từ khóa  hoặc không, phân trang
     @GetMapping
     public ResponseEntity<Page<ListPublishedEventResponseDto>> listPublishedEvents(
             @RequestParam(required = false) String q,
@@ -35,7 +35,7 @@ public class PublishedEventController {
         return ResponseEntity.ok(events
                 .map(eventMapper::toListPublishedEventResponseDto));
     }
-
+    //lấy thông tin evet theo eventId
     @GetMapping(path = "/{eventId}")
     public  ResponseEntity<GetPublishedEventDetailsResponseDto> getPublishedEventDetails(
             @PathVariable UUID eventId

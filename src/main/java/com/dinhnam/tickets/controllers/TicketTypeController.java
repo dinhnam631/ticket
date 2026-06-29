@@ -20,7 +20,7 @@ import static com.dinhnam.tickets.util.JwtUtil.parseUserId;
 @RequestMapping(path = "/api/v1/events/{eventId}/ticket-types")
 public class TicketTypeController {
     private  final TicketTypeService ticketTypeService;
-
+    //người dùng đăng nhâp mua vé thuộc loại vé được chỉ định
     @PostMapping(path = "/{ticketTypeId}/tickets")
     public ResponseEntity<Void> purchaseTicket(
             @AuthenticationPrincipal Jwt jwt,

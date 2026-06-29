@@ -20,7 +20,7 @@ public class TicketValidationController {
 
     private final TicketValidationService ticketValidationService;
     private final TicketValidationMapper  ticketValidationMapper;
-
+    // xác thực vé thep phương thức  được gửi từ client qr code hoặc thủ công trả về kq xác thực
     @PostMapping
     public ResponseEntity<TicketValidationResponseDto> validateTicket(
             @RequestBody TicketValidationRequestDto ticketValidationRequestDto
